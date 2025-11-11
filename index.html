@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>FoxWatch Security – Integrated Guard & Patrol Services</title>
+  <meta name="description" content="FoxWatch Security delivers professional security guards, mobile patrols, concierge security and event protection across Australia, combining human vigilance with smart technology." />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #040b10;
+      --card-bg: #0d1821;
+      --accent: #f39c12;
+      --accent-soft: rgba(243,156,18,0.12);
+      --text-main: #f5f7fb;
+      --text-muted: #a9b2c3;
+      --border-soft: rgba(255,255,255,0.06);
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #10253a 0, #040b10 55%, #02060a 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+    .shell {
+      width: 100%;
+      max-width: 1080px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border-radius: 18px;
+      padding: 1px;
+      box-shadow: 0 22px 48px rgba(0,0,0,0.65);
+    }
+    .container {
+      background: var(--card-bg);
+      border-radius: 18px;
+      padding: 32px 26px 30px;
+      border: 1px solid var(--border-soft);
+      display: grid;
+      gap: 24px;
+    }
+    @media (min-width: 880px) {
+      .container {
+        grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+        padding: 40px 34px 34px;
+      }
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(13, 214, 131, 0.06);
+      border: 1px solid rgba(13, 214, 131, 0.35);
+      font-size: 0.75rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #9ef0c2;
+      margin-bottom: 10px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #35e38a;
+      box-shadow: 0 0 6px rgba(53,227,138,0.6);
+    }
+    h1 {
+      font-size: clamp(1.9rem, 2.3vw + 1.6rem, 2.5rem);
+      line-height: 1.15;
+      margin: 0 0 10px;
+    }
+    .highlight {
+      color: var(--accent);
+    }
+    .lead {
+      font-size: 0.98rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 10px 0 20px;
+    }
+    .pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.09);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      background: rgba(0,0,0,0.26);
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+    .btn-primary {
+      border: none;
+      outline: none;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #f39c12, #ffce54);
+      color: #1b1204;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.45);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .btn-primary span {
+      font-size: 1.1rem;
+    }
+    .cta-note {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+    .divider {
+      height: 1px;
+      border-radius: 999px;
+      background: linear-gradient(to right, rgba(255,255,255,0.08), rgba(255,255,255,0.02));
+      margin: 16px 0 12px;
+    }
+    h2 {
+      font-size: 1.05rem;
+      margin: 12px 0 4px;
+      color: #e4ebf7;
+    }
+    p {
+      margin: 4px 0 10px;
+      font-size: 0.93rem;
+      line-height: 1.7;
+      color: var(--text-muted);
+    }
+    ul {
+      margin: 6px 0 14px 18px;
+      padding: 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+    li {
+      margin-bottom: 6px;
+    }
+    .note-card {
+      background: var(--accent-soft);
+      border-radius: 10px;
+      padding: 12px 13px;
+      border: 1px solid rgba(243,156,18,0.5);
+      font-size: 0.9rem;
+      margin-top: 8px;
+      color: #fef6e7;
+    }
+    a {
+      color: #ffcf66;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+    .side-panel {
+      border-radius: 14px;
+      padding: 16px 18px 14px;
+      background: radial-gradient(circle at top, rgba(243,156,18,0.16), rgba(0,0,0,0.5));
+      border: 1px solid var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .side-heading {
+      font-size: 0.98rem;
+      font-weight: 600;
+      margin: 0;
+    }
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: 10px;
+      margin-top: 4px;
+    }
+    .mini-card {
+      background: rgba(3,8,18,0.8);
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.05);
+      padding: 8px 10px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .mini-card strong {
+      display: block;
+      color: #f8f3e7;
+      margin-bottom: 3px;
+    }
+    .footer {
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="container">
+      <!-- Left: Main Content -->
+      <div>
+        <div class="badge">
+          <span class="dot"></span>
+          24/7 Australian Security Partner
+        </div>
+        <h1>
+          FoxWatch Security – Guarding People, Places &amp; Reputation
+          <span class="highlight">Across Australia</span>
+        </h1>
+
+        <p class="lead">
+          FoxWatch Security supports Australian businesses that need more than a basic patrol. 
+          We combine licensed guards, mobile patrol teams and concierge-style officers with clear reporting, 
+          practical technology and quietly professional service. Whether you’re protecting a single storefront 
+          or a national portfolio of sites, our goal is always the same: keep people safe, protect property and 
+          give managers real visibility over what happens after hours.
+        </p>
+
+        <div class="pill-row">
+          <span class="pill">Static &amp; Mobile Guarding</span>
+          <span class="pill">Concierge &amp; Corporate Security</span>
+          <span class="pill">Industrial &amp; Logistics Protection</span>
+          <span class="pill">Event &amp; Crowd Management</span>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn-primary" href="https://foxwatchsecurity.com.au/" target="_blank" rel="dofollow">
+            Request a Security Consultation <span>↗</span>
+          </a>
+          <span class="cta-note">
+            Tailored guard plans for retail, industrial, healthcare, residential and more.
+          </span>
+        </div>
+
+        <div class="divider"></div>
+
+        <h2>Why Organisations Choose FoxWatch</h2>
+        <p>
+          Many organisations feel trapped between cheap, unreliable guarding and overpriced providers that promise a lot 
+          but deliver very little on the ground. FoxWatch was created to fix that gap. Our operations model focuses on 
+          three practical pillars: consistent on-site behaviour, clear communication and transparent reporting. Managers know 
+          who is on site, what they have checked and how incidents are handled, instead of hoping the guard log matches reality.
+        </p>
+        <p>
+          Before deployment we map your sites, entry points and known risks. That information is turned into simple, 
+          repeatable instructions for each guard: patrol routes, timing windows, escalation paths and emergency procedures. 
+          The result is a team that understands your environment and represents your brand, rather than a rotating roster 
+          of strangers who just stand near the door.
+        </p>
+
+        <h2>Integrated Guard &amp; Patrol Services</h2>
+        <p>
+          FoxWatch supplies static guards for receptions, lobbies, control rooms and gatehouses, as well as mobile patrol units 
+          for perimeter checks, lock-up and unlock services and alarm response. In residential and mixed-use environments we can 
+          blend concierge-style customer service with security oversight, so residents and visitors feel welcome while access is 
+          still controlled.
+        </p>
+        <ul>
+          <li>Uniformed security officers for offices, showrooms, warehouses and construction compounds.</li>
+          <li>Vehicle-based patrols that deter trespass, vandalism and after-hours theft.</li>
+          <li>Event and crowd-control teams for conferences, concerts, festivals and corporate launches.</li>
+          <li>Front-of-house and concierge staff trained in customer service and conflict de-escalation.</li>
+          <li>Special assignments for high-risk sites, VIP movements and sensitive investigations.</li>
+        </ul>
+
+        <h2>Technology, Reporting &amp; Accountability</h2>
+        <p>
+          We believe technology should support guards, not replace them. FoxWatch uses digital patrol tracking, incident logs 
+          and photographic verification so you can see what actually happened on site. Instead of cryptic scribbles in a paper 
+          log book, you receive time-stamped records, simple dashboards and clear follow-up notes that make it easier to report 
+          to insurers, landlords or senior stakeholders.
+        </p>
+        <p>
+          Over time this data reveals patterns. Perhaps certain loading docks repeatedly attract unauthorised parking, or 
+          particular stairwells become hotspots for loitering. We use that insight to adjust patrol routes, camera focus and 
+          lighting so the site becomes safer and more efficient without simply adding more guard hours.
+        </p>
+
+        <div class="note-card">
+          Businesses comparing one security provider with 
+          <a href="https://foxwatchsecurity.com.au/" target="_blank" rel="dofollow">other</a>
+          options often discover that the difference is not just price, but the quality of supervision, training and everyday communication. 
+          FoxWatch is built for long-term partnerships where performance can be measured and continuously improved.
+        </div>
+
+        <h2>Engagement, Review &amp; Continuous Improvement</h2>
+        <p>
+          A typical engagement begins with a site assessment, where we walk the property, discuss previous incidents, 
+          review camera coverage and understand how your staff and visitors use the space. From there we design a security 
+          plan that balances deterrence, customer experience and budget. Once the plan is approved, we handle recruitment, 
+          onboarding and induction, so your managers are not buried in rostering and paperwork.
+        </p>
+        <p>
+          Our supervisors remain visible long after the first guard shift. They conduct periodic site visits, review incident 
+          reports and check in with your management team. As your operations evolve—construction phases finishing, 
+          trading hours changing, new neighbours arriving—we recommend adjustments so your security posture stays aligned 
+          with real-world risk instead of staying locked to a static contract from years ago.
+        </p>
+
+        <h2>Built for Trust, Not Just Compliance</h2>
+        <p>
+          FoxWatch Security aims to be the quiet, reliable layer of protection that allows your organisation to focus on what 
+          it does best. Guards are vetted, licensed and trained not only in observation and response but also in how they speak 
+          with staff, residents and visitors. The goal is a calm, professional presence that reduces anxiety and encourages 
+          people to report concerns early.
+        </p>
+        <p>
+          Whether you manage a distribution centre, healthcare facility, commercial tower or residential community, FoxWatch 
+          can tailor a mix of guarding, patrol and concierge services that respects your budget while delivering real security 
+          outcomes. With structured planning, genuine communication and measurable performance, we become a trusted extension 
+          of your team rather than just another name on the invoice.
+        </p>
+      </div>
+
+      <!-- Right: Side Panel -->
+      <aside class="side-panel">
+        <p class="side-heading">Snapshot of FoxWatch Coverage</p>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin:0;">
+          Guarding and mobile patrol solutions designed for Australian conditions, from CBD towers and 
+          retail strips to industrial estates and regional facilities.
+        </p>
+        <div class="badge-grid">
+          <div class="mini-card">
+            <strong>Corporate &amp; Commercial</strong>
+            Lobby security, after-hours access control and car-park patrols for offices and business parks.
+          </div>
+          <div class="mini-card">
+            <strong>Industrial &amp; Logistics</strong>
+            Gatehouse officers, freight yard patrols and dock monitoring for warehouses and depots.
+          </div>
+          <div class="mini-card">
+            <strong>Retail &amp; Hospitality</strong>
+            Shop-front deterrence, loss-prevention support and guest-focused guards for venues.
+          </div>
+          <div class="mini-card">
+            <strong>Residential &amp; Community</strong>
+            Concierge, building entry control and shared-space patrols that keep residents feeling safe.
+          </div>
+        </div>
+        <div class="footer">
+          © 2025 FoxWatch Security — professional, transparent and responsive security guard services throughout Australia.
+        </div>
+      </aside>
+    </div>
+  </div>
+</body>
+</html>
